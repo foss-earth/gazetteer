@@ -1,0 +1,28 @@
+{
+  "name": "@foss-earth/gazetteer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Packed airport, runway, and place-search catalogue. One record shape, several source adapters.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "pack": "tsc -p tsconfig.json && node dist/packCli.js"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.1.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
