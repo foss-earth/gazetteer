@@ -21,7 +21,9 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "pack": "tsc -p tsconfig.json && node dist/packCli.js"
+    "pack": "tsc -p tsconfig.json && node dist/packCli.js",
+    "pack:gnis": "tsc -p tsconfig.json && node dist/packGnisCli.js",
+    "pack:plss": "tsc -p tsconfig.json && node dist/packPlssCli.js"
   },
   "devDependencies": {
     "typescript": "5.9.3",
