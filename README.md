@@ -4,6 +4,8 @@ Packs airport and runway records into static tiles and reads them back. Drawn
 labels, roads, buildings, and points of interest stay in the engine vector
 overlay. This package does not fetch Overpass.
 
+The current guide is [docs/runway-catalogue.md](docs/runway-catalogue.md): the byte layout, the first published pack, and what flight still asks of Nominatim and FreeAirportDB.
+
 ## Sources
 
 `airportsFromOurAirports` keeps large, medium, and small airports. It drops
