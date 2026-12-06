@@ -39,11 +39,36 @@ export interface IndexEntry extends TileAddress {
   elevationMeters?: number;
 }
 
+export interface CatalogueSource {
+  name: string;
+  note: string;
+  url?: string;
+  license?: string;
+  date?: string;
+  sha256?: string;
+}
+
+export interface TileByteDistribution {
+  min: number;
+  median: number;
+  p95: number;
+  max: number;
+}
+
 export interface CatalogueManifest {
   schema: 1;
   tileCount: number;
   airportCount: number;
   indexBytes: number;
-  tileBytes: { min: number; median: number; p95: number; max: number };
-  sources: readonly { name: string; note: string }[];
+  /** Gzip-compressed wire size of `airports.idx`. */
+  compressedIndexBytes: number;
+  /** Uncompressed binary tile size distribution. */
+  tileBytes: TileByteDistribution;
+  /** Gzip-compressed wire tile size distribution (targeting the 16–64 KiB band). */
+  compressedTileBytes: TileByteDistribution;
+  /** Sorted relative tile paths present in `tiles/` so clients never probe missing tiles with 404s. */
+  tilePaths: readonly string[];
+  /** ISO-8601 build timestamp when generated via CLI. */
+  generatedAt?: string;
+  sources: readonly CatalogueSource[];
 }

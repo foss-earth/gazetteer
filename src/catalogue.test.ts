@@ -53,12 +53,20 @@ describe("catalogue", () => {
     expect(south.id).toBe("KMSP:17");
   });
 
-  it("round-trips a packed tile and finds KMSP from MSP", () => {
-    const packed = packAirports(airportsFromOurAirports({ airports: airportsCsv, runways: runwaysCsv }), [
-      { name: "OurAirports", note: "fixture" },
-    ]);
+  it("round-trips a packed tile, records gzip stats, tilePaths & provenance, and finds KMSP from MSP", () => {
+    const packed = packAirports(
+      airportsFromOurAirports({ airports: airportsCsv, runways: runwaysCsv }),
+      [{ name: "OurAirports", note: "fixture", license: "Public Domain", date: "2026-12-05", sha256: "abc123" }],
+      { generatedAt: "2026-12-05T00:00:00.000Z" },
+    );
     expect(packed.manifest.airportCount).toBe(1);
     expect(packed.tiles.size).toBe(1);
+    expect(packed.manifest.compressedIndexBytes).toBeGreaterThan(0);
+    expect(packed.manifest.compressedTileBytes.min).toBeGreaterThan(0);
+    expect(packed.manifest.tilePaths).toEqual([...packed.tiles.keys()].sort());
+    expect(packed.manifest.sources[0].license).toBe("Public Domain");
+    expect(packed.manifest.generatedAt).toBe("2026-12-05T00:00:00.000Z");
+
     const index = decodeIndex(packed.index);
     const hit = lookupCode(index, "msp");
     expect(hit?.code).toBe("MSP");
